@@ -32,7 +32,7 @@
  * give a version number
  */
 
-#define CUTEST_VERSION 2.7.1
+#define CUTEST_VERSION 2.7.2
 
 /*
  * Define name of main() function on a

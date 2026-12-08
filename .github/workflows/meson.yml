@@ -20,32 +20,32 @@ jobs:
         include:
           - os: windows-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '32'
             mode: 'static'
           - os: windows-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '64'
             mode: 'static'
           - os: ubuntu-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '32'
             mode: 'static'
           - os: ubuntu-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '32'
             mode: 'shared'
           - os: ubuntu-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '64'
             mode: 'static'
           - os: ubuntu-latest
             compiler: intel
-            version: '2025.0'
+            version: '2025.3'
             int: '64'
             mode: 'shared'
           - os: macos-latest
