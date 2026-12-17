@@ -152,6 +152,7 @@ CCUTESTS = $(LCS)(csetup_single.o) $(LCS)(cdimen_single.o) \
            $(LCS)(cshp_single.o) $(LCS)(cish_single.o) \
            $(LCS)(cishp_single.o) $(LCS)(csj_single.o) \
            $(LCS)(csjval_single.o) \
+           $(LCS)(csjnlnp_single.o) $(LCS)(csjnlnval_single.o) \
            $(LCS)(cjprod_single.o) $(LCS)(cstats_single.o) \
            $(LCS)(cjprodnln_single.o) \
            $(LCS)(csgr_single.o) $(LCS)(csgreh_single.o) \
@@ -187,6 +188,7 @@ CCUTESTD = $(LCD)(csetup_double.o) $(LCD)(cdimen_double.o) \
            $(LCD)(cshp_double.o) $(LCD)(cish_double.o) \
            $(LCD)(cishp_double.o) $(LCD)(csj_double.o) \
            $(LCD)(csjval_double.o) \
+           $(LCD)(csjnlnp_double.o) $(LCD)(csjnlnval_double.o) \
            $(LCD)(cjprod_double.o) $(LCD)(cstats_double.o) \
            $(LCD)(cjprodnln_double.o) \
            $(LCD)(csgr_double.o) $(LCD)(csgreh_double.o) \
@@ -222,6 +224,7 @@ CCUTESTQ = $(LCQ)(csetup_quadruple.o) $(LCQ)(cdimen_quadruple.o) \
            $(LCQ)(cshp_quadruple.o) $(LCQ)(cish_quadruple.o) \
            $(LCQ)(cishp_quadruple.o) $(LCQ)(csj_quadruple.o) \
            $(LCQ)(csjval_quadruple.o) \
+           $(LCQ)(csjnlnp_quadruple.o) $(LCQ)(csjnlnval_quadruple.o) \
            $(LCQ)(cjprod_quadruple.o) $(LCQ)(cstats_quadruple.o) \
            $(LCQ)(cjprodnln_quadruple.o) \
            $(LCQ)(csgr_quadruple.o) $(LCQ)(csgreh_quadruple.o) \
@@ -257,6 +260,7 @@ CCUTESTS64 = $(LCS64)(csetup_single_64.o) $(LCS64)(cdimen_single_64.o) \
            $(LCS64)(cshp_single_64.o) $(LCS64)(cish_single_64.o) \
            $(LCS64)(cishp_single_64.o) $(LCS64)(csj_single_64.o) \
            $(LCS64)(csjval_single_64.o) \
+           $(LCS64)(csjnlnp_single_64.o) $(LCS64)(csjnlnval_single_64.o) \
            $(LCS64)(cjprod_single_64.o) $(LCS64)(cstats_single_64.o) \
            $(LCS64)(cjprodnln_single_64.o) \
            $(LCS64)(csgr_single_64.o) $(LCS64)(csgreh_single_64.o) \
@@ -292,6 +296,7 @@ CCUTESTD64 = $(LCD64)(csetup_double_64.o) $(LCD64)(cdimen_double_64.o) \
            $(LCD64)(cshp_double_64.o) $(LCD64)(cish_double_64.o) \
            $(LCD64)(cishp_double_64.o) $(LCD64)(csj_double_64.o) \
            $(LCD64)(csjval_double_64.o) \
+           $(LCD64)(csjnlnp_double_64.o) $(LCD64)(csjnlnval_double_64.o) \
            $(LCD64)(cjprod_double_64.o) $(LCD64)(cstats_double_64.o) \
            $(LCD64)(cjprodnln_double_64.o) \
            $(LCD64)(csgr_double_64.o) $(LCD64)(csgreh_double_64.o) \
@@ -328,6 +333,7 @@ CCUTESTQ64 = $(LCQ64)(csetup_quadruple_64.o) $(LCQ64)(cdimen_quadruple_64.o) \
            $(LCQ64)(cshp_quadruple_64.o) $(LCQ64)(cish_quadruple_64.o) \
            $(LCQ64)(cishp_quadruple_64.o) $(LCQ64)(csj_quadruple_64.o) \
            $(LCQ64)(csjval_quadruple_64.o) \
+           $(LCQ64)(csjnlnp_quadruple_64.o) $(LCQ64)(csjnlnval_quadruple_64.o) \
            $(LCQ64)(cjprod_quadruple_64.o) $(LCQ64)(cstats_quadruple_64.o) \
            $(LCQ64)(cjprodnln_quadruple_64.o) \
            $(LCQ64)(csgr_quadruple_64.o) $(LCQ64)(csgreh_quadruple_64.o) \
@@ -541,6 +547,8 @@ $(LC)(cutest_$(PRECIS).o): ../tools/cutest.F90
 	$(RMARFILE) csgr_$(PRECIS).o
 	$(RMARFILE) csj_$(PRECIS).o
 	$(RMARFILE) csjval_$(PRECIS).o
+	$(RMARFILE) csjnlnp_$(PRECIS).o
+	$(RMARFILE) csjnlnval_$(PRECIS).o
 	$(RMARFILE) csjp_$(PRECIS).o
 	$(RMARFILE) csgrp_$(PRECIS).o
 	$(RMARFILE) csgreh_$(PRECIS).o
@@ -1231,6 +1239,32 @@ $(LC)(csjval_$(PRECIS).o): ../tools/csjval.F90
                    $(FORTRAN) -o csjval_$(PRECIS).o $(F90FLAGSN) csjval.F90 )
 	cd $(OBJ); $(ARR) csjval_$(PRECIS).o; \
           $(RM) csjval.F90 csjval_$(PRECIS).o
+#	$(MVMODS)
+	@printf '[ OK ]\n'
+
+csjnlnp.o: $(LC)(csjnlnp_$(PRECIS).o)
+
+$(LC)(csjnlnp_$(PRECIS).o): ../tools/csjnlnp.F90
+	@printf ' %-9s %-15s\t\t' "Compiling" "csjnlnp"
+	$(CP) ../tools/csjnlnp.F90 $(OBJ)/csjnlnp.F90
+	cd $(OBJ); $(FORTRAN) -o csjnlnp_$(PRECIS).o $(F90FLAGS) csjnlnp.F90 \
+                || ( printf ' %-26s' "=> Disabling optimization " ; \
+                   $(FORTRAN) -o csjnlnp_$(PRECIS).o $(F90FLAGSN) csjnlnp.F90 )
+	cd $(OBJ); $(ARR) csjnlnp_$(PRECIS).o; \
+          $(RM) csjnlnp.F90 csjnlnp_$(PRECIS).o
+#	$(MVMODS)
+	@printf '[ OK ]\n'
+
+csjnlnval.o: $(LC)(csjnlnval_$(PRECIS).o)
+
+$(LC)(csjnlnval_$(PRECIS).o): ../tools/csjnlnval.F90
+	@printf ' %-9s %-15s\t\t' "Compiling" "csjnlnval"
+	$(CP) ../tools/csjnlnval.F90 $(OBJ)/csjnlnval.F90
+	cd $(OBJ); $(FORTRAN) -o csjnlnval_$(PRECIS).o $(F90FLAGS) csjnlnval.F90 \
+                || ( printf ' %-26s' "=> Disabling optimization " ; \
+                   $(FORTRAN) -o csjnlnval_$(PRECIS).o $(F90FLAGSN) csjnlnval.F90 )
+	cd $(OBJ); $(ARR) csjnlnval_$(PRECIS).o; \
+          $(RM) csjnlnval.F90 csjnlnval_$(PRECIS).o
 #	$(MVMODS)
 	@printf '[ OK ]\n'
 

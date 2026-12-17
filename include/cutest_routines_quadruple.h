@@ -30,6 +30,11 @@
 #define CUTEST_csjval_r CUTEST_csjval_q
 #define CUTEST_csjval_threaded_r CUTEST_csjval_threaded_q
 #define CUTEST_csjval_threadsafe_r CUTEST_csjval_threadsafe_q
+#define CUTEST_csjnlnval_r CUTEST_csjnlnval_q
+#define CUTEST_csjnlnval_threaded_r CUTEST_csjnlnval_threaded_q
+#define CUTEST_csjnlnval_threadsafe_r CUTEST_csjnlnval_threadsafe_q
+#define CUTEST_csjnlnp_r CUTEST_csjnlnp_q
+#define CUTEST_csjnlnp_threadsafe_r CUTEST_csjnlnp_threadsafe_q
 #define CUTEST_cchprodsp_r CUTEST_cchprodsp_q
 #define CUTEST_cchprodsp_threadsafe_r CUTEST_cchprodsp_threadsafe_q
 #define CUTEST_cchprods_r CUTEST_cchprods_q
@@ -326,6 +331,8 @@
 #define CUTEST_ccfsg_c_r          CUTEST_ccfsg_c_q          
 #define CUTEST_csj_c_r            CUTEST_csj_c_q          
 #define CUTEST_csjval_c_r         CUTEST_csjval_c_q
+#define CUTEST_csjnlnp_c_r        CUTEST_csjnlnp_c_q
+#define CUTEST_csjnlnval_c_r      CUTEST_csjnlnval_c_q
 #define CUTEST_ccifg_c_r          CUTEST_ccifg_c_q          
 #define CUTEST_ccifsg_c_r         CUTEST_ccifsg_c_q         
 #define CUTEST_cgrdh_c_r          CUTEST_cgrdh_c_q          
