@@ -577,6 +577,15 @@ printf("hello\n");
     }
     write_j_sparse( J_ne, J_val, J_fun, J_var );
 
+    // compute the sparse Jacobian values only
+    printf("CALL CUTEST_csjval\n");
+    CUTEST_csjval_r( &status, &n, X, &J_ne, &l_j, J_val );
+    if (status != 0) {
+       printf("error status = %d\n", status);
+       return 2;
+    }
+    write_j_sparse( J_ne, J_val, J_fun, J_var );
+
     // compute the Lagrangian function and gradient values
     grad = true;
     printf("CALL CUTEST_clfg with grad = true\n");
