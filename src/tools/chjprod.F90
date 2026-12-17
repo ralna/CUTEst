@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.3 - 2024-10-23 AT 09:10 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 07:40 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -29,7 +29,7 @@
 
 !  -----------------------------------------------------------------------
 !  compute the matrix-vector product between the Hessian matrix of
-!  the Lagrangian function for the problem and  a given vector VECTOR.
+!  the John function for the problem and  a given vector VECTOR.
 !  The result is placed in RESULT. If goth is .TRUE. the second
 !  derivatives are assumed to have already been computed. If the user is
 !  unsure, set goth = .FALSE. the first time a product is required with
@@ -73,7 +73,7 @@
 
 !  -----------------------------------------------------------------------
 !  compute the matrix-vector product between the Hessian matrix of
-!  the Lagrangian function for the problem and  a given vector VECTOR.
+!  the John function for the problem and  a given vector VECTOR.
 !  The result is placed in RESULT. If goth is .TRUE. the second
 !  derivatives are assumed to have already been computed. If the user is
 !  unsure, set goth = .FALSE. the first time a product is required with
@@ -114,7 +114,7 @@
 
 !  -----------------------------------------------------------------------
 !  compute the matrix-vector product between the Hessian matrix of
-!  the Lagrangian function for the problem and  a given vector VECTOR.
+!  the John function for the problem and  a given vector VECTOR.
 !  The result is placed in RESULT. If goth is .TRUE. the second
 !  derivatives are assumed to have already been computed. If the user is
 !  unsure, set goth = .FALSE. the first time a product is required with
@@ -169,7 +169,7 @@
 
 !  -----------------------------------------------------------------------
 !  compute the matrix-vector product between the Hessian matrix of
-!  the Lagrangian function for the problem and  a given vector VECTOR.
+!  the John function for the problem and  a given vector VECTOR.
 !  The result is placed in RESULT. If goth is .TRUE. the second
 !  derivatives are assumed to have already been computed. If the user is
 !  unsure, set goth = .FALSE. the first time a product is required with

@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.7 - 2026-05-16 AT 11:30 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-11-07 AT 08:20 GMT.
 
 #include "cutest_modules.h"
 

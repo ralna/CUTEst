@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.2 - 2023-11-12 AT 10:30 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 07:40 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -20,9 +20,9 @@
       INTEGER ( KIND = ip_ ), INTENT( OUT ) :: status, nnzohp
 
 !  -----------------------------------------------------------------
-!  compute the space required to store the matrix of products of the 
-!  constraint Hessians with a vector of a problem initially written 
-!  in Standard Input Format (SIF)
+!  compute the number of nonzeros needed to store the product of the 
+!  Hessian matrix of the objective function with a specified vector 
+!  for a constrained problem written in Standard Input Format (SIF)
 !  -----------------------------------------------------------------
 
       CALL CUTEST_cdimohp_threadsafe_r( CUTEST_data_global,                    &
@@ -53,9 +53,9 @@
       INTEGER ( KIND = ip_ ), INTENT( OUT ) :: status, nnzohp
 
 !  -----------------------------------------------------------------
-!  compute the space required to store the matrix of products of the 
-!  constraint Hessians with a vector of a problem initially written 
-!  in Standard Input Format (SIF)
+!  compute the number of nonzeros needed to store the product of the 
+!  Hessian matrix of the objective function with a specified vector 
+!  for a constrained problem written in Standard Input Format (SIF)
 !  -----------------------------------------------------------------
 
 !  local variables
