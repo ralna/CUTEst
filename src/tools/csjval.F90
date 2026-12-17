@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.7 - 2026-05-02 AT 14:10 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 08:01 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -46,48 +46,6 @@
 !  end of subroutine CUTEST_csjval_c_r
 
       END SUBROUTINE CUTEST_csjval_c_r
-
-!-*-*-*-*-*-  C U T E S T  C I N T _ C S J V A L    S U B R O U T I N E  -*-*-*-*-
-
-!  Copyright reserved, Gould/Orban/Toint, for GALAHAD productions
-!  Principal author: Nick Gould
-
-!  History -
-!   fortran 2003 version released in CUTEst, 2nd May 2026
-
-      SUBROUTINE CUTEST_Cint_csj_r( status, n, X,                           &
-                                    nnzj, lj, J_val )
-      USE CUTEST_KINDS_precision
-      USE CUTEST_precision
-      USE, INTRINSIC :: ISO_C_BINDING, ONLY : C_Bool
-
-!  dummy arguments
-
-      INTEGER ( KIND = ip_ ), INTENT( IN ) :: n, lj
-      INTEGER ( KIND = ip_ ), INTENT( OUT ) :: nnzj, status
-      REAL ( KIND = rp_ ), INTENT( IN ), DIMENSION( n ) :: X
-      REAL ( KIND = rp_ ), INTENT( OUT ), DIMENSION( lj ) :: J_val
-
-!  ----------------------------------------------------------------------
-!  Compute the values of the the Jacobian of the constraints initially
-!  written in Standard Input Format (SIF). The Jacobian will be stored 
-!  in a sparse co-ordinate format.
-
-!  J_val  is an array which gives the values of the nonzeros of the
-!        general constraint functions evaluated at X and Y.
-!        The values correspond to the sparsity pattern returned by
-!        CUTEST_csjsp or, equivalently, by CUTEST_csj.
-!        The only difference is that this function does not return
-!        the sparsity pattern.
-!  ----------------------------------------------------------------------
-
-      CALL CUTEST_csjval_r( status, n, X, nnzj, lj, J_val )
-
-      RETURN
-
-!  end of subroutine CUTEST_Cint_csj
-
-      END SUBROUTINE CUTEST_Cint_csj_r
 
 !-*-*-*-*-*-*-*-  C U T E S T    C S J V A L    S U B R O U T I N E  -*-*-*-*-*-*-
 
