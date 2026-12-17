@@ -38,6 +38,7 @@
       INTEGER ( KIND = ip_ ) :: nonlinear_variables_objective
       INTEGER ( KIND = ip_ ) :: nonlinear_variables_constraints
       INTEGER ( KIND = ip_ ) :: equality_constraints, linear_constraints
+      INTEGER ( KIND = ip_ ) :: m_nln
       INTEGER ( KIND = ip_ ) :: CHP_ne, l_chp,OHP_ne, l_ohp
       INTEGER ( KIND = ip_ ) :: nnz_vector, nnz_result
       REAL ( KIND = rp_ ) :: f, ci, y0
@@ -1235,6 +1236,38 @@
                               RESULT, n )
         IF ( only_print_small )                                                &
           CALL WRITE_RESULT2( out, m, VECTOR, n, RESULT )
+
+!  compute a Jacobian-vector product involving only the nonlinear constraints
+
+        m_nln = m - linear_constraints
+        gotj = .FALSE. ; jtrans = .FALSE.
+        WRITE( out, "( ' CALL CJPRODNLN with gotj = .FALSE. and',              &
+     &                  ' jtrans = .FALSE.' )" )
+        CALL CUTEST_cjprodnln_r( status, n, m, gotj, jtrans, X, VECTOR, n,     &
+                                 RESULT, m_nln )
+        IF ( only_print_small )                                                &
+          CALL WRITE_RESULT2( out, n, VECTOR, m_nln, RESULT )
+        gotj = .TRUE. ; jtrans = .FALSE.
+        WRITE( out, "( ' CALL CJPRODNLN with gotj = .TRUE. and',               &
+     &                  ' jtrans = .FALSE.' )" )
+        CALL CUTEST_cjprodnln_r( status, n, m, gotj, jtrans, X, VECTOR, n,     &
+                                 RESULT, m_nln )
+        IF ( only_print_small )                                                &
+          CALL WRITE_RESULT2( out, n, VECTOR, m_nln, RESULT )
+        gotj = .FALSE. ; jtrans = .TRUE.
+        WRITE( out, "( ' CALL CJPRODNLN with gotj = .FALSE. and',              &
+     &                  ' jtrans = .TRUE.' )" )
+        CALL CUTEST_cjprodnln_r( status, n, m, gotj, jtrans, X, VECTOR, m_nln, &
+                                 RESULT, n )
+        IF ( only_print_small )                                                &
+          CALL WRITE_RESULT2( out, m_nln, VECTOR, n, RESULT )
+        gotj = .TRUE. ; jtrans = .TRUE.
+        WRITE( out, "( ' CALL CJPRODNLN with gotj = .TRUE. and',               &
+     &                  ' jtrans = .TRUE.' )" )
+        CALL CUTEST_cjprodnln_r( status, n, m, gotj, jtrans, X, VECTOR, m_nln, &
+                                 RESULT, n )
+        IF ( only_print_small )                                                &
+          CALL WRITE_RESULT2( out, m_nln, VECTOR, n, RESULT )
 
 !  compute a sparse Jacobian-vector product
 
