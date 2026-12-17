@@ -318,6 +318,20 @@
       CALL CUTEST_csjp_r( status, J_ne, l_j, J_var, J_fun )
       IF ( status /= 0 ) GO TO 900
       CALL WRITE_J_sparsity_pattern( out, J_ne, l_j, J_fun, J_var )
+
+!  compute the sparsity pattern of the Jacobian of the nonlinear constraints
+
+      WRITE( out, "( ' Call CUTEST_csjnlnp' )" )
+      CALL CUTEST_csjnlnp_r( status, J_ne, l_j, J_var, J_fun )
+      IF ( status /= 0 ) GO TO 900
+      CALL WRITE_J_sparsity_pattern( out, J_ne, l_j, J_fun, J_var )
+
+!  compute the values of the Jacobian of the nonlinear constraints
+
+      WRITE( out, "( ' CALL CUTEST_csjnlnval_threaded' )" )
+      CALL CUTEST_csjnlnval_threaded_r( status, n, X, J_ne, l_j, J_val, thread )
+      IF ( status /= 0 ) GO TO 900
+      CALL WRITE_J_sparse( out, J_ne, l_j, J_val, J_fun, J_var )
      DEALLOCATE( J_val, J_fun, J_var, stat = alloc_stat )
       IF ( alloc_stat /= 0 ) GO TO 990
 
