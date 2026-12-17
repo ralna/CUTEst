@@ -1,4 +1,4 @@
-/* THIS VERSION: CUTEST 2.7 - 2026-06-04 AT 15:30 GMT */
+/* THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 08:01 GMT */
 
 /*
  * ======================================================================
@@ -167,6 +167,7 @@ typedef struct VarTypes {
 #define CUTEST_csgrp_c          FUNDERSCORE(cutest_csgrp_c)
 #define CUTEST_csjp_c           FUNDERSCORE(cutest_csjp_c)
 #define CUTEST_csj_c            FUNDERSCORE(cutest_csj_c)
+#define CUTEST_csjval_c         FUNDERSCORE(cutest_csjval_c)
 #define CUTEST_ccfsg_c          FUNDERSCORE(cutest_ccfsg_c)
 #define CUTEST_ccifg_c          FUNDERSCORE(cutest_ccifg_c)
 #define CUTEST_ccifsg_c         FUNDERSCORE(cutest_ccifsg_c)
@@ -344,6 +345,9 @@ void CUTEST_csj_c( integer *status,  const integer *n,
                    const doublereal *x, integer *nnzj,
                    const integer *lcjac, doublereal *cjac, integer *indvar,
                    integer *indcon );
+void CUTEST_csjval_c( integer *status, const integer *n,
+                      const doublereal *x, integer *nnzj,
+                      const integer *lcjac, doublereal *cjac );
 void CUTEST_ccfsg_c( integer *status,  const integer *n, const integer *m,
                      const doublereal *x, doublereal *c, integer *nnzj,
                      const integer *lcjac, doublereal *cjac, integer *indvar,
@@ -550,6 +554,7 @@ void FORTRAN_close_c( const integer *funit, integer *ierr );
 #define CUTEST_csgrp_c_s          FUNDERSCORE(cutest_csgrp_c_s)
 #define CUTEST_csjp_c_s           FUNDERSCORE(cutest_csjp_c_s)
 #define CUTEST_csj_c_s            FUNDERSCORE(cutest_csj_c_s)
+#define CUTEST_csjval_c_s         FUNDERSCORE(cutest_csjval_c_s)
 #define CUTEST_ccfsg_c_s          FUNDERSCORE(cutest_ccfsg_c_s)
 #define CUTEST_ccifg_c_s          FUNDERSCORE(cutest_ccifg_c_s)
 #define CUTEST_ccifsg_c_s         FUNDERSCORE(cutest_ccifsg_c_s)
@@ -730,6 +735,9 @@ void CUTEST_csj_c_s   ( integer *status,  const integer *n,
                         const real *x, integer *nnzj,
                         const integer *lcjac, real *cjac, integer *indvar,
                         integer *indcon);
+void CUTEST_csjval_c_s( integer *status, const integer *n,
+                        const real *x, integer *nnzj,
+                        const integer *lcjac, real *cjac );
 void CUTEST_ccfsg_c_s   ( integer *status,  const integer *n, const integer *m,
                           const real *x, real *c, integer *nnzj,
                           const integer *lcjac, real *cjac, integer *indvar,
@@ -939,6 +947,7 @@ void FORTRAN_close_c_s( const integer *funit, integer *ierr );
 #define CUTEST_csgrp_c_q          FUNDERSCORE(cutest_csgrp_c_q)
 #define CUTEST_csjp_c_q           FUNDERSCORE(cutest_csjp_c_q)
 #define CUTEST_csj_c_q            FUNDERSCORE(cutest_csj_c_q)
+#define CUTEST_csjval_c_q         FUNDERSCORE(cutest_csjval_c_q)
 #define CUTEST_ccfsg_c_q          FUNDERSCORE(cutest_ccfsg_c_q)
 #define CUTEST_ccifg_c_q          FUNDERSCORE(cutest_ccifg_c_q)
 #define CUTEST_ccifsg_c_q         FUNDERSCORE(cutest_ccifsg_c_q)
@@ -1119,6 +1128,9 @@ void CUTEST_csj_c_q   ( integer *status,  const integer *n,
                         const quadreal *x, integer *nnzj,
                         const integer *lcjac, quadreal *cjac, integer *indvar,
                         integer *indcon );
+void CUTEST_csjval_c_q( integer *status, const integer *n,
+                        const quadreal *x, integer *nnzj,
+                        const integer *lcjac, quadreal *cjac );
 void CUTEST_ccfsg_c_q   ( integer *status,  const integer *n, const integer *m,
                           const quadreal *x, quadreal *c, integer *nnzj,
                           const integer *lcjac, quadreal *cjac, integer *indvar,
