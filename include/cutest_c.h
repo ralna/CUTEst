@@ -198,6 +198,7 @@ typedef struct VarTypes {
 #define CUTEST_chcprod_c        FUNDERSCORE(cutest_cint_chcprod)
 #define CUTEST_chjprod_c        FUNDERSCORE(cutest_cint_chjprod)
 #define CUTEST_cjprod_c         FUNDERSCORE(cutest_cint_cjprod)
+#define CUTEST_cjprodnln_c      FUNDERSCORE(cutest_cint_cjprodnln)
 #define CUTEST_csjprod_c        FUNDERSCORE(cutest_csjprod_c)
 #define CUTEST_cchprods_c       FUNDERSCORE(cutest_cchprods_c)
 #define CUTEST_cchprodsp_c      FUNDERSCORE(cutest_cchprodsp_c)
@@ -461,6 +462,11 @@ void CUTEST_cjprod_c( integer *status, const integer *n, const integer *m,
                       const logical *gotj, const logical *jtrans,
                       const doublereal *x, const doublereal *p,
                       const integer *lp, doublereal *r, const integer *lr );
+void CUTEST_cjprodnln_c( integer *status, const integer *n,
+                         const integer *m,
+                         const logical *gotj, const logical *jtrans,
+                         const doublereal *x, const doublereal *p,
+                         const integer *lp, doublereal *r, const integer *lr );
 void CUTEST_csjprod_c( integer *status, const integer *n, const integer *m,
                        const logical *gotj, const logical *jtrans,
                        const doublereal *x, const integer *nnzp,
@@ -589,6 +595,7 @@ void FORTRAN_close_c( const integer *funit, integer *ierr );
 #define CUTEST_chcprod_c_s        FUNDERSCORE(cutest_cint_chcprod_s)
 #define CUTEST_chjprod_c_s        FUNDERSCORE(cutest_cint_chjprod_s)
 #define CUTEST_cjprod_c_s         FUNDERSCORE(cutest_cint_cjprod_s)
+#define CUTEST_cjprodnln_c_s      FUNDERSCORE(cutest_cint_cjprodnln_s)
 #define CUTEST_csjprod_c_s        FUNDERSCORE(cutest_csjprod_c_s)
 #define CUTEST_cchprods_c_s       FUNDERSCORE(cutest_cchprods_c_s)
 #define CUTEST_cchprodsp_c_s      FUNDERSCORE(cutest_cchprodsp_c_s)
@@ -856,6 +863,11 @@ void CUTEST_cjprod_c_s  ( integer *status, const integer *n, const integer *m,
                           const logical *gotj, const logical *jtrans,
                           const real *x, const real *p,
                           const integer *lp, real *r, const integer *lr );
+void CUTEST_cjprodnln_c_s( integer *status, const integer *n,
+                           const integer *m,
+                           const logical *gotj, const logical *jtrans,
+                           const real *x, const real *p,
+                           const integer *lp, real *r, const integer *lr );
 void CUTEST_csjprod_c_s ( integer *status, const integer *n, const integer *m,
                           const logical *gotj, const logical *jtrans,
                           const real *x, const integer *nnzp,
@@ -986,6 +998,7 @@ void FORTRAN_close_c_s( const integer *funit, integer *ierr );
 #define CUTEST_chcprod_c_q        FUNDERSCORE(cutest_cint_chcprod_q)
 #define CUTEST_chjprod_c_q        FUNDERSCORE(cutest_cint_chjprod_q)
 #define CUTEST_cjprod_c_q         FUNDERSCORE(cutest_cint_cjprod_q)
+#define CUTEST_cjprodnln_c_q      FUNDERSCORE(cutest_cint_cjprodnln_q)
 #define CUTEST_csjprod_c_q        FUNDERSCORE(cutest_csjprod_c_q)
 #define CUTEST_cchprods_c_q       FUNDERSCORE(cutest_cchprods_c_q)
 #define CUTEST_cchprodsp_c_q      FUNDERSCORE(cutest_cchprodsp_c_q)
@@ -1256,6 +1269,11 @@ void CUTEST_cjprod_c_q  ( integer *status, const integer *n, const integer *m,
                           const logical *gotj, const logical *jtrans,
                           const quadreal *x, const quadreal *p,
                           const integer *lp, quadreal *r, const integer *lr );
+void CUTEST_cjprodnln_c_q( integer *status, const integer *n,
+                           const integer *m,
+                           const logical *gotj, const logical *jtrans,
+                           const quadreal *x, const quadreal *p,
+                           const integer *lp, quadreal *r, const integer *lr );
 void CUTEST_csjprod_c_q ( integer *status, const integer *n, const integer *m,
                           const logical *gotj, const logical *jtrans,
                           const quadreal *x, const integer *nnzp,

@@ -1,0 +1,233 @@
+'\" e  @(#)cutest_cjprodnln_threaded v2.7 12/2026;
+.TH cutest_cjprodnln_threaded 3M "17 Dec 2026"
+.SH NAME
+CUTEST_cjprodnln_threaded \- CUTEst tool to form the matrix-vector product
+of a vector with the Jacobian of the nonlinear constraints, or its transpose.
+\fP
+.SH SYNOPSIS
+.HP 1i
+CALL CUTEST_cjprodnln_threaded( status, n, m, gotj, jtrans, X,
+VECTOR, lvector, RESULT, lresult, thread )
+
+.HP 1i
+For real rather than double precision arguments, instead
+
+.HP 1i
+CALL CUTEST_cjprodnln_threaded_s( ... )
+
+.HP 1i
+and for quadruple precision arguments, when available,
+
+.HP 1i
+CALL CUTEST_cjprodnln_threaded_q( ... )
+
+.SH DESCRIPTION
+The CUTEST_cjprodnln_threaded subroutine forms the product of a vector with the
+Jacobian matrix, or with its transpose, of the nonlinear constraint functions
+of the problem decoded from a SIF file by the script \fIsifdecoder\fP
+evaluated at the point X. Linear constraints are ignored.
+
+The problem under consideration
+is to minimize or maximize an objective function
+.EQ
+f(x)
+.EN
+over all
+.EQ
+x
+.EN
+\(mo
+.EQ
+R sup n
+.EN
+subject to
+general equations
+.EQ
+c sub i (x) ~=~ 0,
+.EN
+.EQ
+~(i
+.EN
+\(mo
+.EQ
+{ 1 ,..., m sub E } ),
+.EN
+general inequalities
+.EQ
+c sub i sup l ~<=~ c sub i (x) ~<=~ c sub i sup u,
+.EN
+.EQ
+~(i
+.EN
+\(mo
+.EQ
+{ m sub E + 1 ,..., m }),
+.EN
+and simple bounds
+.EQ
+x sup l ~<=~ x ~<=~ x sup u.
+.EN
+The objective function is group-partially separable 
+and all constraint functions are partially separable.
+
+Suppose that
+.EQ
+m sub L
+.EN
+of the
+.EQ
+m
+.EN
+general constraints are linear, and let
+.EQ
+m sub N ~=~ m - m sub L
+.EN
+be the number of nonlinear constraints (the number of linear constraints
+is returned as linear_constraints by CUTEST_cstats).
+The Jacobian of the nonlinear constraints,
+.EQ
+J sub N (x),
+.EN
+is the
+.EQ
+m sub N
+.EN
+by
+.EQ
+n
+.EN
+matrix whose k-th row is the gradient of the k-th nonlinear constraint,
+the nonlinear constraints being taken in the order in which they
+appear among all
+.EQ
+m
+.EN
+constraints. Thus if the constraints were ordered by CUTEST_csetup_threaded so that
+the nonlinear constraints occur before the linear ones (l_order = 2), the
+k-th row of
+.EQ
+J sub N (x)
+.EN
+is the gradient of constraint k. CUTEST_cjprodnln_threaded forms
+.EQ
+J sub N (x) v
+.EN
+for a vector v of length
+.EQ
+n
+.EN
+(jtrans = .FALSE.), or
+.EQ
+J sub N sup T (x) u
+.EN
+for a vector u of length
+.EQ
+m sub N
+.EN
+(jtrans = .TRUE.).
+
+.LP 
+.SH ARGUMENTS
+The arguments of CUTEST_cjprodnln_threaded are as follows
+.TP 5
+.B status \fP[out] - integer
+the output status: 0 for a successful call, 1 for an array 
+allocation/deallocation error, 2 for an array bound error,
+3 for an evaluation error, 4 for an out-of-range thread,
+.TP
+.B n \fP[in] - integer
+the number of variables for the problem,
+.TP
+.B m \fP[in] - integer
+the total number of general constraints, both linear and nonlinear,
+.TP
+.B gotj \fP[in] - logical
+a logical variable which specifies whether the first derivatives of
+the groups and elements have already been set (gotj = .TRUE.) or if
+they should be computed (gotj = .FALSE.),
+.TP
+.B jtrans \fP[in] - logical
+a logical variable which specifies whether the product should
+involve the Jacobian of the nonlinear constraints (jtrans = .FALSE.)
+or its transpose (jtrans = .TRUE.),
+.TP
+.B X \fP[in] - real/double precision
+when gotj = .FALSE., the derivatives will be evaluated at X. Otherwise
+X is not used,
+.TP
+.B VECTOR \fP[in] - real/double precision
+an array which gives the vector whose product with the Jacobian of the
+nonlinear constraints or its transpose is required. Its first n entries
+are used when jtrans = .FALSE., and its first
+.EQ
+m sub N
+.EN
+entries when jtrans = .TRUE.; entry k then corresponds to the k-th
+nonlinear constraint,
+.TP
+.B lvector \fP[in] - integer
+the actual declared dimension of VECTOR; it must be at least n
+when jtrans = .FALSE. and at least
+.EQ
+m sub N
+.EN
+when jtrans = .TRUE.,
+.TP
+.B RESULT \fP[out] - real/double precision
+an array which gives the result of multiplying the Jacobian of the
+nonlinear constraints or its transpose by VECTOR. Its first
+.EQ
+m sub N
+.EN
+entries are set when jtrans = .FALSE., entry k then corresponding to the
+k-th nonlinear constraint, and its first n entries when jtrans = .TRUE.,
+.TP
+.B lresult \fP[in] - integer
+the actual declared dimension of RESULT; it must be at least
+.EQ
+m sub N
+.EN
+when jtrans = .FALSE. and at least n when jtrans = .TRUE.
+.TP
+.LP
+.SH NOTE
+gotj should be set to .TRUE. whenever
+.TP 3
+.B (1)\fP
+a call has been made to CUTEST_cgr_threaded, CUTEST_csgr_threaded, CUTEST_cgrdh_threaded, CUTEST_csgreh_threaded or CUTEST_csgrsh_threaded at the current
+point, or
+.TP
+.B (2)\fP
+a previous call to CUTEST_cjprod_threaded or CUTEST_cjprodnln_threaded,
+with gotj = .FALSE., at the current point has been made, using the same
+thread.
+.TP
+.B \fPOtherwise, it should be set .FALSE.,
+.TP
+.B thread \fP[in] - integer
+thread chosen for the evaluation; threads are numbered
+from 1 to the value threads set when calling CUTEST_csetup_threaded.
+.LP
+Calls to CUTEST_cjprodnln_threaded are counted, and timed, together with
+those to CUTEST_cjprod_threaded by CUTEST_creport_threaded and
+CUTEST_timings_threaded.
+.LP
+.SH AUTHORS
+I. Bongartz, A.R. Conn, N.I.M. Gould, D. Orban and Ph.L. Toint
+.SH "SEE ALSO"
+\fICUTEst: a Constrained and Unconstrained Testing 
+Environment with safe threads\fP,
+   N.I.M. Gould, D. Orban and Ph.L. Toint,
+   Computational Optimization and Applications \fB60\fP:3, pp.545-557, 2014.
+
+\fICUTEr (and SifDec): A Constrained and Unconstrained Testing
+Environment, revisited\fP,
+   N.I.M. Gould, D. Orban and Ph.L. Toint,
+   ACM TOMS, \fB29\fP:4, pp.373-394, 2003.
+
+\fICUTE: Constrained and Unconstrained Testing Environment\fP,
+   I. Bongartz, A.R. Conn, N.I.M. Gould and Ph.L. Toint, 
+   ACM TOMS, \fB21\fP:1, pp.123-160, 1995.
+
+cutest_cjprod_threaded(3M), cutest_csetup_threaded(3M),
+sifdecoder(1).

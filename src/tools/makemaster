@@ -153,6 +153,7 @@ CCUTESTS = $(LCS)(csetup_single.o) $(LCS)(cdimen_single.o) \
            $(LCS)(cishp_single.o) $(LCS)(csj_single.o) \
            $(LCS)(csjval_single.o) \
            $(LCS)(cjprod_single.o) $(LCS)(cstats_single.o) \
+           $(LCS)(cjprodnln_single.o) \
            $(LCS)(csgr_single.o) $(LCS)(csgreh_single.o) \
            $(LCS)(csgrsh_single.o) $(LCS)(csjprod_single.o) \
            $(LCS)(chprod_single.o) $(LCS)(chjprod_single.o) \
@@ -187,6 +188,7 @@ CCUTESTD = $(LCD)(csetup_double.o) $(LCD)(cdimen_double.o) \
            $(LCD)(cishp_double.o) $(LCD)(csj_double.o) \
            $(LCD)(csjval_double.o) \
            $(LCD)(cjprod_double.o) $(LCD)(cstats_double.o) \
+           $(LCD)(cjprodnln_double.o) \
            $(LCD)(csgr_double.o) $(LCD)(csgreh_double.o) \
            $(LCD)(csgrsh_double.o) $(LCD)(csjprod_double.o) \
            $(LCD)(chprod_double.o) $(LCD)(chjprod_double.o) \
@@ -221,6 +223,7 @@ CCUTESTQ = $(LCQ)(csetup_quadruple.o) $(LCQ)(cdimen_quadruple.o) \
            $(LCQ)(cishp_quadruple.o) $(LCQ)(csj_quadruple.o) \
            $(LCQ)(csjval_quadruple.o) \
            $(LCQ)(cjprod_quadruple.o) $(LCQ)(cstats_quadruple.o) \
+           $(LCQ)(cjprodnln_quadruple.o) \
            $(LCQ)(csgr_quadruple.o) $(LCQ)(csgreh_quadruple.o) \
            $(LCQ)(csgrsh_quadruple.o) $(LCQ)(csjprod_quadruple.o) \
            $(LCQ)(chprod_quadruple.o) $(LCQ)(chjprod_quadruple.o) \
@@ -255,6 +258,7 @@ CCUTESTS64 = $(LCS64)(csetup_single_64.o) $(LCS64)(cdimen_single_64.o) \
            $(LCS64)(cishp_single_64.o) $(LCS64)(csj_single_64.o) \
            $(LCS64)(csjval_single_64.o) \
            $(LCS64)(cjprod_single_64.o) $(LCS64)(cstats_single_64.o) \
+           $(LCS64)(cjprodnln_single_64.o) \
            $(LCS64)(csgr_single_64.o) $(LCS64)(csgreh_single_64.o) \
            $(LCS64)(csgrsh_single_64.o) $(LCS64)(csjprod_single_64.o) \
            $(LCS64)(chprod_single_64.o) $(LCS64)(chjprod_single_64.o) \
@@ -289,6 +293,7 @@ CCUTESTD64 = $(LCD64)(csetup_double_64.o) $(LCD64)(cdimen_double_64.o) \
            $(LCD64)(cishp_double_64.o) $(LCD64)(csj_double_64.o) \
            $(LCD64)(csjval_double_64.o) \
            $(LCD64)(cjprod_double_64.o) $(LCD64)(cstats_double_64.o) \
+           $(LCD64)(cjprodnln_double_64.o) \
            $(LCD64)(csgr_double_64.o) $(LCD64)(csgreh_double_64.o) \
            $(LCD64)(csgrsh_double_64.o) $(LCD64)(csjprod_double_64.o) \
            $(LCD64)(chprod_double_64.o) $(LCD64)(chjprod_double_64.o) \
@@ -324,6 +329,7 @@ CCUTESTQ64 = $(LCQ64)(csetup_quadruple_64.o) $(LCQ64)(cdimen_quadruple_64.o) \
            $(LCQ64)(cishp_quadruple_64.o) $(LCQ64)(csj_quadruple_64.o) \
            $(LCQ64)(csjval_quadruple_64.o) \
            $(LCQ64)(cjprod_quadruple_64.o) $(LCQ64)(cstats_quadruple_64.o) \
+           $(LCQ64)(cjprodnln_quadruple_64.o) \
            $(LCQ64)(csgr_quadruple_64.o) $(LCQ64)(csgreh_quadruple_64.o) \
            $(LCQ64)(csgrsh_quadruple_64.o) $(LCQ64)(csjprod_quadruple_64.o) \
            $(LCQ64)(chprod_quadruple_64.o) $(LCQ64)(chjprod_quadruple_64.o) \
@@ -530,6 +536,7 @@ $(LC)(cutest_$(PRECIS).o): ../tools/cutest.F90
 	$(RMARFILE) cish_$(PRECIS).o
 	$(RMARFILE) cishp_$(PRECIS).o
 	$(RMARFILE) cjprod_$(PRECIS).o
+	$(RMARFILE) cjprodnln_$(PRECIS).o
 	$(RMARFILE) csjprod_$(PRECIS).o
 	$(RMARFILE) csgr_$(PRECIS).o
 	$(RMARFILE) csj_$(PRECIS).o
@@ -1146,6 +1153,19 @@ $(LC)(cjprod_$(PRECIS).o): ../tools/cjprod.F90
                    $(FORTRAN) -o cjprod_$(PRECIS).o $(F90FLAGSN) cjprod.F90 )
 	cd $(OBJ); $(ARR) cjprod_$(PRECIS).o; \
           $(RM) cjprod.F90 cjprod_$(PRECIS).o
+#	$(MVMODS)
+	@printf '[ OK ]\n'
+
+cjprodnln.o: $(LC)(cjprodnln_$(PRECIS).o)
+
+$(LC)(cjprodnln_$(PRECIS).o): ../tools/cjprodnln.F90
+	@printf ' %-9s %-15s\t\t' "Compiling" "cjprodnln"
+	$(CP) ../tools/cjprodnln.F90 $(OBJ)/cjprodnln.F90
+	cd $(OBJ); $(FORTRAN) -o cjprodnln_$(PRECIS).o $(F90FLAGS) cjprodnln.F90 \
+                || ( printf ' %-26s' "=> Disabling optimization " ; \
+                   $(FORTRAN) -o cjprodnln_$(PRECIS).o $(F90FLAGSN) cjprodnln.F90 )
+	cd $(OBJ); $(ARR) cjprodnln_$(PRECIS).o; \
+          $(RM) cjprodnln.F90 cjprodnln_$(PRECIS).o
 #	$(MVMODS)
 	@printf '[ OK ]\n'
 

@@ -60,6 +60,7 @@ int main(int argc, char **argv) {
     ipc_ l_j2_1, l_j2_2, l_j, icon, iprob;
     ipc_ nonlinear_variables_objective, nonlinear_variables_constraints;
     ipc_ equality_constraints, linear_constraints;
+    ipc_ m_nln;
 
     rpc_ f, ci, y0;
     logical byrows;
@@ -1136,6 +1137,30 @@ printf("hello\n");
     CUTEST_cjprod_r( &status, &n, &m, &gotj, &jtrans, X, vector, &m,
                      result, &n );
     write_result2( m, vector, n, result );
+
+    // compute a Jacobian-vector product involving only the nonlinear
+    // constraints
+    m_nln = m - linear_constraints;
+    gotj = false, jtrans = false;
+    printf("CALL CJPRODNLN with gotj = false and jtrans = false\n");
+    CUTEST_cjprodnln_r( &status, &n, &m, &gotj, &jtrans, X, vector, &n,
+                        result, &m_nln );
+    write_result2( n, vector, m_nln, result );
+    gotj = true, jtrans = false;
+    printf("CALL CJPRODNLN with gotj = true and jtrans = false\n");
+    CUTEST_cjprodnln_r( &status, &n, &m, &gotj, &jtrans, X, vector, &n,
+                        result, &m_nln );
+    write_result2( n, vector, m_nln, result );
+    gotj = false, jtrans = true;
+    printf("CALL CJPRODNLN with gotj = false and jtrans = true\n");
+    CUTEST_cjprodnln_r( &status, &n, &m, &gotj, &jtrans, X, vector, &m_nln,
+                        result, &n );
+    write_result2( m_nln, vector, n, result );
+    gotj = true, jtrans = true;
+    printf("CALL CJPRODNLN with gotj = true and jtrans = true\n");
+    CUTEST_cjprodnln_r( &status, &n, &m, &gotj, &jtrans, X, vector, &m_nln,
+                        result, &n );
+    write_result2( m_nln, vector, n, result );
 
     // compute a sparse Jacobian-vector product
     gotj = false, jtrans = false;

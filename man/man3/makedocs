@@ -32,6 +32,7 @@
 #               cutest_cisgrp \
 #               cutest_cish \
 #               cutest_cjprod \
+#               cutest_cjprodnln \
 #               cutest_clfg \
 #               cutest_cnames \
 #               cutest_cofg \
@@ -107,6 +108,7 @@
 #               cutest_cisgr_threaded \
 #               cutest_cish_threaded \
 #               cutest_cjprod_threaded \
+#               cutest_cjprodnln_threaded \
 #               cutest_clfg_threaded \
 #               cutest_cofg_threaded \
 #               cutest_cofsg_threaded \
