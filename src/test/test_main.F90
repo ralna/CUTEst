@@ -731,6 +731,14 @@
         IF ( only_print_small )                                                &
           CALL WRITE_J_sparse( out, J_ne, l_j, J_val, J_fun, J_var )
 
+!  compute the sparse Jacobian values only
+
+        WRITE( out, "( ' CALL CUTEST_csjval' )" )
+        CALL CUTEST_csjval_r( status, n, X, J_ne, l_j, J_val )
+        IF ( status /= 0 ) GO to 900
+        IF ( only_print_small )                                                &
+          CALL WRITE_J_sparse( out, J_ne, l_j, J_val, J_fun, J_var )
+
 !  compute the Lagrangian function and gradient values
 
         grad = .TRUE.
