@@ -457,6 +457,24 @@ printf("hello\n");
     }
     write_j_sparsity_pattern( J_ne, J_fun, J_var );
 
+    // compute the sparsity pattern of the Jacobian of the nonlinear constraints
+    printf("Call CUTEST_csjnlnp\n");
+    CUTEST_csjnlnp_r( &status, &J_ne, &l_j, J_var, J_fun );
+    if (status != 0) {
+       printf("error status = %d\n", status);
+       return 2;
+    }
+    write_j_sparsity_pattern( J_ne, J_fun, J_var );
+
+    // compute the values of the Jacobian of the nonlinear constraints
+    printf("CALL CUTEST_csjnlnval\n");
+    CUTEST_csjnlnval_r( &status, &n, X, &J_ne, &l_j, J_val );
+    if (status != 0) {
+       printf("error status = %d\n", status);
+       return 2;
+    }
+    write_j_sparse( J_ne, J_val, J_fun, J_var );
+
     free(J_var);
     free(J_fun);
     free(J_val);

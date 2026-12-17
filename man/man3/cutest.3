@@ -206,6 +206,12 @@ evaluate the sparsity pattern of the Jacobian of gradients of the constraints
 .B cutest_csj \fP(unthreaded) and \fBcutest_csj_threaded \fP(threaded)
 evaluate the Jacobian of the constraints.
 .TP
+.B cutest_csjnlnp \fP(both unthreaded and threaded)
+evaluate the sparsity pattern of the Jacobian of the nonlinear constraints.
+.TP
+.B cutest_csjnlnval \fP(unthreaded) and \fBcutest_csjnlnval_threaded \fP(threaded)
+evaluate the values of the Jacobian of the nonlinear constraints.
+.TP
 .B cutest_csgrp \fP(both unthreaded and threaded)
 evaluate the sparsity pattern of the gradients of the objective function
 and constraints
@@ -434,6 +440,9 @@ cutest_cofsg_threaded(3M),
 cutest_csjp(3M),
 cutest_csj(3M),
 cutest_csj_threaded(3M),
+cutest_csjnlnp(3M),
+cutest_csjnlnval(3M),
+cutest_csjnlnval_threaded(3M),
 cutest_csgrp(3M),
 cutest_csgr(3M),
 cutest_csgr_threaded(3M),
