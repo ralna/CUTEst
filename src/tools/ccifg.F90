@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.3 - 2024-10-27 AT 09:30 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 12:00 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -229,11 +229,10 @@
 
 !  Return if there are no constraints.
 
-      IF ( data%numcon == 0 ) GO TO 990
+!  check input parameters; there is no valid icon when there are no
+!  constraints
 
-!  check input parameters
-
-      IF ( icon <= 0 ) THEN
+      IF ( icon <= 0 .OR. icon > data%numcon ) THEN
         IF ( data%out > 0 ) WRITE( data%out, "( ' ** SUBROUTINE CCIFG: ',      &
        &    'invalid constraint index icon ' )" )
         status = 2 ; GO TO 990

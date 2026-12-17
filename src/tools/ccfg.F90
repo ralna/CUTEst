@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.3 - 2024-10-27 AT 08:40 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 12:00 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -310,7 +310,12 @@
 
       IF ( work%record_times ) CALL CPU_TIME( time_in )
 
-      IF ( data%numcon == 0 ) GO TO 990
+!  there are no constraints, so there are no constraint values or Jacobian
+!  to compute
+
+      IF ( data%numcon == 0 ) THEN
+        status = 0 ; GO TO 990
+      END IF
 
 !  check input parameters
 
