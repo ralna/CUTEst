@@ -316,6 +316,10 @@ evaluate the product of the Hessian of the John function with a vector.
 .B cutest_cjprod \fP(unthreaded) and \fBcutest_cjprod_threaded \fP(threaded)
 evaluate the product of the constraint Jacobian or its transpose with a vector.
 .TP
+.B cutest_cjprodnln \fP(unthreaded) and \fBcutest_cjprodnln_threaded \fP(threaded)
+evaluate the product of the Jacobian of the nonlinear constraints or its
+transpose with a vector.
+.TP
 .B cutest_csjprod \fP(unthreaded) and \fBcutest_csjprod_threaded \fP(threaded)
 evaluate the product of the constraint Jacobian or its transpose with a
 sparse vector.
@@ -480,6 +484,8 @@ cutest_cshcprod(3M),
 cutest_cshcprod_threaded(3M),
 cutest_cjprod(3M),
 cutest_cjprod_threaded(3M),
+cutest_cjprodnln(3M),
+cutest_cjprodnln_threaded(3M),
 cutest_csjprod(3M),
 cutest_csjprod_threaded(3M),
 cutest_cchprods(3M),
