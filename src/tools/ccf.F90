@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.3 - 2024-10-23 AT 10:00 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 12:00 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -115,7 +115,11 @@
 
       IF ( work%record_times ) CALL CPU_TIME( time_in )
 
-      IF ( data%numcon == 0 ) GO TO 990
+!  there are no constraints, so there are no constraint values to compute
+
+      IF ( data%numcon == 0 ) THEN
+        status = 0 ; GO TO 990
+      END IF
 
 !  identify which elements are included in constraints. Use logical work
 !  vector to keep track of elements already included

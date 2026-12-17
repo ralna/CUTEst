@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.7 - 2026-05-02 AT 14:10 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 12:00 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -237,7 +237,12 @@
 
       IF ( work%record_times ) CALL CPU_TIME( time_in )
 
-      IF ( data%numcon == 0 ) GO TO 990
+!  there are no constraints, so the Jacobian has no nonzeros
+
+      IF ( data%numcon == 0 ) THEN
+        nnzj = 0
+        status = 0 ; GO TO 990
+      END IF
 
 !  identify which elements are included in constraints. Use logical work
 !  vector to keep track of elements already included

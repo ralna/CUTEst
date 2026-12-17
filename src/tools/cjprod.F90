@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.3 - 2024-10-23 AT 08:30 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 12:00 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -189,7 +189,6 @@
       REAL :: time_in, time_out
 
       IF ( work%record_times ) CALL CPU_TIME( time_in )
-      IF ( data%numcon == 0 ) GO TO 990
 
 !  check input data
 
@@ -204,6 +203,14 @@
          IF ( data%out > 0 ) WRITE( data%out,                                  &
            "( ' ** SUBROUTINE CJPROD: Increase the size of RESULT' )" )
          status = 2 ; GO TO 990
+      END IF
+
+!  there are no constraints, so the Jacobian is empty: J^T vector = 0,
+!  and J vector has no components
+
+      IF ( data%numcon == 0 ) THEN
+        IF ( jtrans ) RESULT( : n ) = 0.0_rp_
+        status = 0 ; GO TO 990
       END IF
 
 !  there are non-trivial group functions
