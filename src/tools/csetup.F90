@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.5 - 2025-08-10 AT 15:50 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-19 AT 15:50 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -398,6 +398,16 @@
       ALLOCATE( data%ITYPEV( n ), STAT = alloc_status )
       IF ( alloc_status /= 0 ) THEN
         bad_alloc = 'data%ITYPEV' ; GO TO 910
+      END IF
+
+      ALLOCATE( data%XORDER( n ), STAT = alloc_status )
+      IF ( alloc_status /= 0 ) THEN
+        bad_alloc = 'data%XORDER' ; GO TO 910
+      END IF
+
+      ALLOCATE( data%CORDER( m ), STAT = alloc_status )
+      IF ( alloc_status /= 0 ) THEN
+        bad_alloc = 'data%CORDER' ; GO TO 910
       END IF
 
       ALLOCATE( data%CGROUP( MAX( m, 2 * n ) ), STAT = alloc_status )
@@ -824,6 +834,7 @@
             END DO
           END IF
         END DO
+        data%XORDER( : n ) = [ ( i, i = 1, n ) ]
         IF ( nnlin == 0 .OR. ( data%nnov == n .AND. data%nnjv == n ) ) GO TO 300
         IF ( nnlin == n ) GO TO 200
 
@@ -863,6 +874,9 @@
                   ctemp = data%VNAMES( i )
                   data%VNAMES( i ) = data%VNAMES( j )
                   data%VNAMES( j ) = ctemp
+                  itemp = data%XORDER( i )
+                  data%XORDER( i ) = data%XORDER( j )
+                  data%XORDER( j ) = itemp
                   GO TO 120
                 END IF
               END DO
@@ -907,6 +921,9 @@
                   ctemp = data%VNAMES( i )
                   data%VNAMES( i ) = data%VNAMES( j )
                   data%VNAMES( j ) = ctemp
+                  itemp = data%XORDER( i )
+                  data%XORDER( i ) = data%XORDER( j )
+                  data%XORDER( j ) = itemp
                   GO TO 140
                 END IF
               END DO
@@ -972,6 +989,9 @@
                   ctemp = data%VNAMES( i )
                   data%VNAMES( i ) = data%VNAMES( j )
                   data%VNAMES( j ) = ctemp
+                  itemp = data%XORDER( i )
+                  data%XORDER( i ) = data%XORDER( j )
+                  data%XORDER( j ) = itemp
                   GO TO 220
                 END IF
               END DO
@@ -992,28 +1012,31 @@
 
             IF ( data%CGROUP( kndv + i ) == 1 ) THEN
               DO 240 j = nend, i, - 1
-                 IF ( data%CGROUP( kndv + j ) > 1 ) THEN
-                   nend = j - 1
+                IF ( data%CGROUP( kndv + j ) > 1 ) THEN
+                  nend = j - 1
 
 !  interchange the data for variables i and j
 
-                   itemp = data%CGROUP( jwrk + i )
-                   data%CGROUP( jwrk + i ) = data%CGROUP( jwrk + j )
-                   data%CGROUP( jwrk + j ) = itemp
-                   itemp = data%CGROUP( kndv + i )
-                   data%CGROUP( kndv + i ) = data%CGROUP( kndv + j )
-                   data%CGROUP( kndv + j ) = itemp
-                   atemp = X_l( i ) ;  X_l( i ) = X_l( j ) ;  X_l( j ) = atemp
-                   atemp = X_u( i ) ;  X_u( i ) = X_u( j ) ;  X_u( j ) = atemp
-                   atemp = X( i ) ;  X( i ) = X( j ) ;  X( j ) = atemp
-                   atemp = data%VSCALE( i )
-                   data%VSCALE( i ) = data%VSCALE( j )
-                   data%VSCALE( j ) = atemp
-                   ctemp = data%VNAMES( i )
-                   data%VNAMES( i ) = data%VNAMES( j )
-                   data%VNAMES( j ) = ctemp
-                   GO TO 250
-                 END IF
+                  itemp = data%CGROUP( jwrk + i )
+                  data%CGROUP( jwrk + i ) = data%CGROUP( jwrk + j )
+                  data%CGROUP( jwrk + j ) = itemp
+                  itemp = data%CGROUP( kndv + i )
+                  data%CGROUP( kndv + i ) = data%CGROUP( kndv + j )
+                  data%CGROUP( kndv + j ) = itemp
+                  atemp = X_l( i ) ;  X_l( i ) = X_l( j ) ;  X_l( j ) = atemp
+                  atemp = X_u( i ) ;  X_u( i ) = X_u( j ) ;  X_u( j ) = atemp
+                  atemp = X( i ) ;  X( i ) = X( j ) ;  X( j ) = atemp
+                  atemp = data%VSCALE( i )
+                  data%VSCALE( i ) = data%VSCALE( j )
+                  data%VSCALE( j ) = atemp
+                  ctemp = data%VNAMES( i )
+                  data%VNAMES( i ) = data%VNAMES( j )
+                  data%VNAMES( j ) = ctemp
+                  itemp = data%XORDER( i )
+                  data%XORDER( i ) = data%XORDER( j )
+                  data%XORDER( j ) = itemp
+                  GO TO 250
+                END IF
   240         CONTINUE
               GO TO 290
             END IF
@@ -1036,6 +1059,8 @@
         data%nnov = n
         data%nnjv = n
       END IF
+
+write(6,*) ' XORDER ', data%XORDER
 
 !  allocate and initialize workspace
 
@@ -1061,7 +1086,7 @@
              status, alloc_status, bad_alloc, work%array_status )
       IF ( status /= 0 ) RETURN
 
-!  record which group is associated with each constraint
+!  record which group is associated with each constraint in CGROUP
 
       data%meq = 0 ; data%mlin = 0
       DO ig = 1, data%ng
@@ -1073,6 +1098,8 @@
         END IF
       END DO
 
+      data%CORDER( : m ) = [ ( i, i = 1, m ) ]
+write(6,*) e_order, l_order
       IF ( .NOT. ( e_order == 1 .OR. e_order == 2 .OR.                         &
                    l_order == 1 .OR. l_order == 2 ) .OR. m == 0 ) GO TO 700
 
@@ -1114,6 +1141,9 @@
                    ltemp = EQUATN( i )
                    EQUATN( i ) = EQUATN( j )
                    EQUATN( j ) = ltemp
+                   itemp = data%CORDER( i )
+                   data%CORDER( i ) = data%CORDER( j )
+                   data%CORDER( j ) = itemp
                    atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                    atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                    atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1157,6 +1187,9 @@
                    ltemp = EQUATN( i )
                    EQUATN( i ) = EQUATN( j )
                    EQUATN( j ) = ltemp
+                   itemp = data%CORDER( i )
+                   data%CORDER( i ) = data%CORDER( j )
+                   data%CORDER( j ) = itemp
                    atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                    atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                    atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1203,6 +1236,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1243,6 +1279,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1283,6 +1322,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1323,6 +1365,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1365,6 +1410,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1404,6 +1452,9 @@
                   ltemp = EQUATN( i )
                   EQUATN( i ) = EQUATN( j )
                   EQUATN( j ) = ltemp
+                  itemp = data%CORDER( i )
+                  data%CORDER( i ) = data%CORDER( j )
+                  data%CORDER( j ) = itemp
                   atemp = Y( i ) ; Y( i ) = Y( j ) ; Y( j ) = atemp
                   atemp = C_l( i ) ; C_l( i ) = C_l( j ) ; C_l( j ) = atemp
                   atemp = C_u( i ) ; C_u( i ) = C_u( j ) ; C_u( j ) = atemp
@@ -1419,6 +1470,7 @@
 !  initialize the performance counters and variables
 
   700 CONTINUE
+write(6,*) ' CORDER ', data%CORDER
       work%nc2of = 0 ; work%nc2og = 0 ; work%nc2oh = 0
       work%nc2cf = 0 ; work%nc2cg = 0 ; work%nc2ch = 0 ; work%nhvpr = 0
       work%njvpr = 0 ; work%pnc = m

@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.7 - 2026-11-07 AT 08:20 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-19 AT 15:50 GMT.
 
 #include "cutest_modules.h"
 
@@ -99,6 +99,8 @@
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: INTVAR
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: IVAR
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: ITYPEV
+        INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: XORDER
+        INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: CORDER
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: CGROUP
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: ISTAGV
         INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: ISVGRP
@@ -4946,6 +4948,18 @@
        DEALLOCATE( data%ITYPEV, STAT = alloc_status )
        IF ( alloc_status /= 0 ) THEN
          bad_alloc = 'data%ITYPEV' ; GO TO 600 ; END IF
+     END IF
+
+     IF ( ALLOCATED( data%XORDER ) ) THEN
+       DEALLOCATE( data%XORDER, STAT = alloc_status )
+       IF ( alloc_status /= 0 ) THEN
+         bad_alloc = 'data%XORDER' ; GO TO 600 ; END IF
+     END IF
+
+     IF ( ALLOCATED( data%CORDER ) ) THEN
+       DEALLOCATE( data%CORDER, STAT = alloc_status )
+       IF ( alloc_status /= 0 ) THEN
+         bad_alloc = 'data%CORDER' ; GO TO 600 ; END IF
      END IF
 
      IF ( ALLOCATED( data%CGROUP ) ) THEN

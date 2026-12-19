@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.7 - 2026-09-27 AT 13:30 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-18 AT 15:08 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -45,6 +45,7 @@
       LOGICAL :: debug_cutest_exists, noobj
       CHARACTER ( len = 10 ) ::  p_name
       INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: X_type
+      INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: C_order, X_order
       INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: H_row, H_col
       INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: HE_row, HE_row_ptr
       INTEGER ( KIND = ip_ ), ALLOCATABLE, DIMENSION( : ) :: HE_val_ptr
@@ -394,10 +395,10 @@
         l_h2_1 = n
 
         ALLOCATE( X( n ), X_l( n ), X_u( n ), G( n ), Ji( n ),                 &
-                  X_names( n ), X_type( n ), stat = alloc_stat )
+                  X_names( n ), X_type( n ), X_order( n ), stat = alloc_stat )
         IF ( alloc_stat /= 0 ) GO TO 990
         ALLOCATE( C( m ), Y( m ), C_l( m ), C_u( m ), C_names( m ),            &
-                  EQUATION( m ), LINEAR( m ), stat = alloc_stat )
+                  EQUATION( m ), LINEAR( m ), C_order( m ), stat = alloc_stat )
         IF ( alloc_stat /= 0 ) GO TO 990
         ALLOCATE( VECTOR( MAX( n, m ) ), RESULT( MAX( n, m ) ),                &
                   INDEX_nz_vector( MAX( n, m ) ),                              &
@@ -463,6 +464,22 @@
         IF ( status /= 0 ) GO to 900
         IF ( only_print_small )                                                &
           CALL WRITE_X_type( out, n, X_type )
+
+!  obtain variable orders
+
+        WRITE( out, "( ' CALL CUTEST_cvarorder' )" )
+        CALL CUTEST_cvarorder_r( status, n, X_order )
+        IF ( status /= 0 ) GO to 900
+        IF ( only_print_small )                                                &
+          CALL WRITE_X_order( out, n, X_order )
+
+!  obtain constraint orders
+
+        WRITE( out, "( ' CALL CUTEST_cconorder' )" )
+        CALL CUTEST_cconorder_r( status, m, C_order )
+        IF ( status /= 0 ) GO to 900
+        IF ( only_print_small )                                                &
+          CALL WRITE_C_order( out, m, C_order )
 
 !  compute the objective and constraint function values
 
@@ -1369,8 +1386,8 @@
                     X_l, X_u, G, Ji, Y, C_l, C_u, C, H_val, HE_val, H2_val,    &
                     J_val, J_var, J_fun, J2_val, VECTOR, RESULT, g_val, g_var, &
                     X_names, C_names, EQUATION, LINEAR, INDEX_nz_vector,       &
-                    INDEX_nz_result, CHP_val, CHP_ind, CHP_ptr,                &
-                    stat = alloc_stat )
+                    INDEX_nz_result, CHP_val, CHP_ind, CHP_ptr, X_order,       &
+                    C_order, stat = alloc_stat )
       END IF
       CLOSE( input )
       STOP
@@ -1421,6 +1438,26 @@
         WRITE( out, "( ' * ', I7, 2X, I0 )" ) i, X_type( i )
       END DO
       END SUBROUTINE WRITE_X_type
+
+      SUBROUTINE WRITE_X_order( out, n, X_order )
+      INTEGER ( KIND = ip_ ) :: n, out
+      INTEGER ( KIND = ip_ ), DIMENSION( n ) :: X_order
+      INTEGER ( KIND = ip_ ) :: i
+      WRITE( out, "( ' *       i  X_order' )" )
+      DO i = 1, n
+        WRITE( out, "( ' * ', I7, 2X, I0 )" ) i, X_order( i )
+      END DO
+      END SUBROUTINE WRITE_X_order
+
+      SUBROUTINE WRITE_C_order( out, m, C_order )
+      INTEGER ( KIND = ip_ ) :: m, out
+      INTEGER ( KIND = ip_ ), DIMENSION( m ) :: C_order
+      INTEGER ( KIND = ip_ ) :: i
+      WRITE( out, "( ' *       i  C_order' )" )
+      DO i = 1, m
+        WRITE( out, "( ' * ', I7, 2X, I0 )" ) i, C_order( i )
+      END DO
+      END SUBROUTINE WRITE_C_order
 
       SUBROUTINE WRITE_p_name( out, p_name )
       INTEGER ( KIND = ip_ ) :: out

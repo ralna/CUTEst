@@ -1,7 +1,7 @@
 #  Main body of the installation makefile for basic CUTEST tools packages
 
 #  Nick Gould, for GALAHAD productions
-#  This version: 2026-01-16
+#  This version: 2026-12-17
 
 #  include standard CUTEst makefile defaults before package-specifics
 
@@ -136,6 +136,7 @@ CCUTESTS = $(LCS)(csetup_single.o) $(LCS)(cdimen_single.o) \
            $(LCS)(cdimscj_single.o) \
            $(LCS)(cdimsj_single.o) $(LCS)(cdimchp_single.o) \
            $(LCS)(cdimohp_single.o) $(LCS)(cvartype_single.o) \
+           $(LCS)(cvarorder_single.o) $(LCS)(cconorder_single.o) \
            $(LCS)(cfn_single.o) $(LCS)(cgr_single.o) \
            $(LCS)(cofg_single.o) $(LCS)(cofsg_single.o) \
            $(LCS)(ccf_single.o) $(LCS)(ccfg_single.o) \
@@ -168,6 +169,7 @@ CCUTESTD = $(LCD)(csetup_double.o) $(LCD)(cdimen_double.o) \
            $(LCD)(cdimscj_double.o) \
            $(LCD)(cdimsj_double.o) $(LCD)(cdimchp_double.o) \
            $(LCD)(cdimohp_double.o) $(LCD)(cvartype_double.o) \
+           $(LCD)(cvarorder_double.o) $(LCD)(cconorder_double.o) \
            $(LCD)(cfn_double.o) $(LCD)(cgr_double.o) \
            $(LCD)(cofg_double.o) $(LCD)(cofsg_double.o) \
            $(LCD)(ccf_double.o) $(LCD)(ccfg_double.o) \
@@ -200,6 +202,7 @@ CCUTESTQ = $(LCQ)(csetup_quadruple.o) $(LCQ)(cdimen_quadruple.o) \
            $(LCQ)(cdimscj_quadruple.o) \
            $(LCQ)(cdimsj_quadruple.o) $(LCQ)(cdimchp_quadruple.o) \
            $(LCQ)(cdimohp_quadruple.o) $(LCQ)(cvartype_quadruple.o) \
+           $(LCQ)(cvarorder_quadruple.o) $(LCQ)(cconorder_quadruple.o) \
            $(LCQ)(cfn_quadruple.o) $(LCQ)(cgr_quadruple.o) \
            $(LCQ)(cofg_quadruple.o) $(LCQ)(cofsg_quadruple.o) \
            $(LCQ)(ccf_quadruple.o) $(LCQ)(ccfg_quadruple.o) \
@@ -232,6 +235,7 @@ CCUTESTS64 = $(LCS64)(csetup_single_64.o) $(LCS64)(cdimen_single_64.o) \
            $(LCS64)(cdimscj_single_64.o) \
            $(LCS64)(cdimsj_single_64.o) $(LCS64)(cdimchp_single_64.o) \
            $(LCS64)(cdimohp_single_64.o) $(LCS64)(cvartype_single_64.o) \
+           $(LCS64)(cvarorder_single_64.o) $(LCS64)(cconorder_single_64.o) \
            $(LCS64)(cfn_single_64.o) $(LCS64)(cgr_single_64.o) \
            $(LCS64)(cofg_single_64.o) $(LCS64)(cofsg_single_64.o) \
            $(LCS64)(ccf_single_64.o) $(LCS64)(ccfg_single_64.o) \
@@ -264,6 +268,7 @@ CCUTESTD64 = $(LCD64)(csetup_double_64.o) $(LCD64)(cdimen_double_64.o) \
            $(LCD64)(cdimscj_double_64.o) \
            $(LCD64)(cdimsj_double_64.o) $(LCD64)(cdimchp_double_64.o) \
            $(LCD64)(cdimohp_double_64.o) $(LCD64)(cvartype_double_64.o) \
+           $(LCD64)(cvarorder_double_64.o) $(LCD64)(cconorder_double_64.o) \
            $(LCD64)(cfn_double_64.o) $(LCD64)(cgr_double_64.o) \
            $(LCD64)(cofg_double_64.o) $(LCD64)(cofsg_double_64.o) \
            $(LCD64)(ccf_double_64.o) $(LCD64)(ccfg_double_64.o) \
@@ -296,6 +301,8 @@ CCUTESTQ64 = $(LCQ64)(csetup_quadruple_64.o) $(LCQ64)(cdimen_quadruple_64.o) \
            $(LCQ64)(cdimscj_quadruple_64.o) \
            $(LCQ64)(cdimsj_quadruple_64.o) $(LCQ64)(cdimchp_quadruple_64.o) \
            $(LCQ64)(cdimohp_quadruple_64.o) $(LCQ64)(cvartype_quadruple_64.o) \
+           $(LCQ64)(cvarorder_quadruple_64.o) \
+           $(LCQ64)(cconorder_quadruple_64.o) \
            $(LCQ64)(cfn_quadruple_64.o) $(LCQ64)(cgr_quadruple_64.o) \
            $(LCQ64)(cofg_quadruple_64.o) $(LCQ64)(cofsg_quadruple_64.o) \
            $(LCQ64)(ccf_quadruple_64.o) $(LCQ64)(ccfg_quadruple_64.o) \
@@ -486,6 +493,8 @@ $(LC)(cutest_$(PRECIS).o): ../tools/cutest.F90
 	$(RMARFILE) cdimchp_$(PRECIS).o
 	$(RMARFILE) cdimohp_$(PRECIS).o
 	$(RMARFILE) cnames_$(PRECIS).o
+	$(RMARFILE) cconorder_$(PRECIS).o
+	$(RMARFILE) cvarorder_$(PRECIS).o
 	$(RMARFILE) cvartype_$(PRECIS).o
 	$(RMARFILE) cfn_$(PRECIS).o
 	$(RMARFILE) cgr_$(PRECIS).o
@@ -732,9 +741,40 @@ $(LC)(cvartype_$(PRECIS).o): ../tools/cvartype.F90
 	$(CP) ../tools/cvartype.F90 $(OBJ)/cvartype.F90
 	cd $(OBJ); $(FORTRAN) -o cvartype_$(PRECIS).o $(F90FLAGS) cvartype.F90 \
                 || ( printf ' %-26s' "=> Disabling optimization " ; \
-                   $(FORTRAN) -o cvartype_$(PRECIS).o $(F90FLAGSN) cvartype.F90 )
+                   $(FORTRAN) -o cvartype_$(PRECIS).o $(F90FLAGSN) \
+                       cvartype.F90 )
 	cd $(OBJ); $(ARR) cvartype_$(PRECIS).o; \
           $(RM) cvartype.F90 cvartype_$(PRECIS).o
+#	$(MVMODS)
+	@printf '[ OK ]\n'
+
+cvarorder.o: $(LC)(cvarorder_$(PRECIS).o)
+
+$(LC)(cvarorder_$(PRECIS).o): ../tools/cvarorder.F90
+	@printf ' %-9s %-15s\t\t' "Compiling" "cvarorder"
+	$(CP) ../tools/cvarorder.F90 $(OBJ)/cvarorder.F90
+	cd $(OBJ); $(FORTRAN) -o cvarorder_$(PRECIS).o $(F90FLAGS) \
+                       cvarorder.F90 \
+                || ( printf ' %-26s' "=> Disabling optimization " ; \
+                   $(FORTRAN) -o cvarorder_$(PRECIS).o $(F90FLAGSN) \
+                       cvarorder.F90 )
+	cd $(OBJ); $(ARR) cvarorder_$(PRECIS).o; \
+          $(RM) cvarorder.F90 cvarorder_$(PRECIS).o
+#	$(MVMODS)
+	@printf '[ OK ]\n'
+
+cconorder.o: $(LC)(cconorder_$(PRECIS).o)
+
+$(LC)(cconorder_$(PRECIS).o): ../tools/cconorder.F90
+	@printf ' %-9s %-15s\t\t' "Compiling" "cconorder"
+	$(CP) ../tools/cconorder.F90 $(OBJ)/cconorder.F90
+	cd $(OBJ); $(FORTRAN) -o cconorder_$(PRECIS).o $(F90FLAGS) \
+                       cconorder.F90 \
+                || ( printf ' %-26s' "=> Disabling optimization " ; \
+                   $(FORTRAN) -o cconorder_$(PRECIS).o $(F90FLAGSN) \
+                       cconorder.F90 )
+	cd $(OBJ); $(ARR) cconorder_$(PRECIS).o; \
+          $(RM) cconorder.F90 cconorder_$(PRECIS).o
 #	$(MVMODS)
 	@printf '[ OK ]\n'
 

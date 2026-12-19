@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.5 - 2025-08-12 AT 15:55 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 15:30 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -330,10 +330,10 @@
         bad_alloc = 'data%ITYPEV' ; GO TO 910
       END IF
 
-      ALLOCATE( data%CGROUP( 2 * n ), STAT = alloc_status )
-      IF ( alloc_status /= 0 ) THEN
-        bad_alloc = 'data%CGROUP' ; GO TO 910
-      END IF
+!     ALLOCATE( data%CGROUP( 2 * n ), STAT = alloc_status )
+!     IF ( alloc_status /= 0 ) THEN
+!       bad_alloc = 'data%CGROUP' ; GO TO 910
+!     END IF
 
 !  allocate real workspace
 

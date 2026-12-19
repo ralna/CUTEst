@@ -4,7 +4,7 @@
  *
  * Nick Gould for CUTEst
  * initial version, 2023-11-11
- * this version 2026-05-02
+ * this version 2026-12-17
  */
 
 #define ELFUN_r ELFUN
@@ -212,6 +212,10 @@
 #define CUTEST_cstats_r CUTEST_cstats
 #define CUTEST_cstats_threadsafe_r CUTEST_cstats_threadsafe
 #define CUTEST_cterminate_r CUTEST_cterminate
+#define CUTEST_cconorder_r CUTEST_cconorder
+#define CUTEST_cconorder_threadsafe_r CUTEST_cconorder_threadsafe
+#define CUTEST_cvarorder_r CUTEST_cvarorder
+#define CUTEST_cvarorder_threadsafe_r CUTEST_cvarorder_threadsafe
 #define CUTEST_cvartype_r CUTEST_cvartype
 #define CUTEST_cvartype_threadsafe_r CUTEST_cvartype_threadsafe
 #define CUTEST_extend_array_integer_r CUTEST_extend_array_integer
@@ -372,6 +376,8 @@
 #define CUTEST_cdimchp_c_r        CUTEST_cdimchp_c        
 #define CUTEST_cdimse_c_r         CUTEST_cdimse_c         
 #define CUTEST_cstats_c_r         CUTEST_cstats_c         
+#define CUTEST_cconorder_c_r      CUTEST_cconorder_c       
+#define CUTEST_cvarorder_c_r      CUTEST_cvarorder_c       
 #define CUTEST_cvartype_c_r       CUTEST_cvartype_c       
 #define CUTEST_cnames_c_r         CUTEST_cnames_c         
 #define CUTEST_creport_c_r        CUTEST_creport_c        

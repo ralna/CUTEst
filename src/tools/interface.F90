@@ -1,4 +1,4 @@
-! THIS VERSION: CUTEST 2.2 - 2024-09-27 AT 11:00 GMT.
+! THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 16:20 GMT.
 
 #include "cutest_modules.h"
 #include "cutest_routines.h"
@@ -278,6 +278,20 @@
        INTEGER ( KIND = ip_ ), INTENT( OUT ) :: cutest_status
        CHARACTER ( LEN = 10 ), INTENT( OUT ), DIMENSION( m ) :: C_names
        END SUBROUTINE CUTEST_connames_r
+
+       SUBROUTINE CUTEST_cconorder_r( cutest_status, m, C_order )
+       USE CUTEST_KINDS_precision
+       INTEGER ( KIND = ip_ ), INTENT( IN ) :: m
+       INTEGER ( KIND = ip_ ), INTENT( OUT ) :: cutest_status
+       INTEGER ( KIND = ip_ ), INTENT( OUT ), DIMENSION( m ) :: C_order
+       END SUBROUTINE CUTEST_cconorder_r
+
+       SUBROUTINE CUTEST_cvarorder_r( cutest_status, n, X_order )
+       USE CUTEST_KINDS_precision
+       INTEGER ( KIND = ip_ ), INTENT( IN ) :: n
+       INTEGER ( KIND = ip_ ), INTENT( OUT ) :: cutest_status
+       INTEGER ( KIND = ip_ ), INTENT( OUT ), DIMENSION( n ) :: X_order
+       END SUBROUTINE CUTEST_cvarorder_r
 
        SUBROUTINE CUTEST_cvartype_r( cutest_status, n, X_type )
        USE CUTEST_KINDS_precision

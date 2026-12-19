@@ -4,7 +4,7 @@
  *
  * Nick Gould for CUTEst
  * initial version, 2023-11-11
- * this version 2024-08-27
+ * this version 2026-12-17
  */
 
 #define ELFUN_r ELFUN_s
@@ -212,6 +212,10 @@
 #define CUTEST_cstats_r CUTEST_cstats_s
 #define CUTEST_cstats_threadsafe_r CUTEST_cstats_threadsafe_s
 #define CUTEST_cterminate_r CUTEST_cterminate_s
+#define CUTEST_cconorder_r CUTEST_cconorder_s
+#define CUTEST_cconorder_threadsafe_r CUTEST_cconorder_threadsafe_s
+#define CUTEST_cvarorder_r CUTEST_cvarorder_s
+#define CUTEST_cvarorder_threadsafe_r CUTEST_cvarorder_threadsafe_s
 #define CUTEST_cvartype_r CUTEST_cvartype_s
 #define CUTEST_cvartype_threadsafe_r CUTEST_cvartype_threadsafe_s
 #define CUTEST_extend_array_integer_r CUTEST_extend_array_integer_s
@@ -287,6 +291,8 @@
 #define CUTEST_uterminate_r CUTEST_uterminate_s
 #define CUTEST_uvartype_r CUTEST_uvartype_s
 #define CUTEST_uvartype_threadsafe_r CUTEST_uvartype_threadsafe_s
+#define CUTEST_uvarorder_r CUTEST_uvarorder_s
+#define CUTEST_uvarorder_threadsafe_r CUTEST_uvarorder_threadsafe_s
 #define CUTEST_varnames_r CUTEST_varnames_s
 #define CUTEST_varnames_threadsafe_r CUTEST_varnames_threadsafe_s
 #define CUTEST_load_routines_r CUTEST_load_routines_s
@@ -372,6 +378,8 @@
 #define CUTEST_cdimchp_c_r        CUTEST_cdimchp_c_s        
 #define CUTEST_cdimse_c_r         CUTEST_cdimse_c_s         
 #define CUTEST_cstats_c_r         CUTEST_cstats_c_s         
+#define CUTEST_cconorder_c_r      CUTEST_cconorder_c_s       
+#define CUTEST_cvarorder_c_r      CUTEST_cvarorder_c_s       
 #define CUTEST_cvartype_c_r       CUTEST_cvartype_c_s       
 #define CUTEST_cnames_c_r         CUTEST_cnames_c_s         
 #define CUTEST_creport_c_r        CUTEST_creport_c_s        
