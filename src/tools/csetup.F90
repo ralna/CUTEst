@@ -1060,8 +1060,6 @@
         data%nnjv = n
       END IF
 
-write(6,*) ' XORDER ', data%XORDER
-
 !  allocate and initialize workspace
 
       work%firstg = .TRUE.
@@ -1099,7 +1097,6 @@ write(6,*) ' XORDER ', data%XORDER
       END DO
 
       data%CORDER( : m ) = [ ( i, i = 1, m ) ]
-write(6,*) e_order, l_order
       IF ( .NOT. ( e_order == 1 .OR. e_order == 2 .OR.                         &
                    l_order == 1 .OR. l_order == 2 ) .OR. m == 0 ) GO TO 700
 
@@ -1470,7 +1467,6 @@ write(6,*) e_order, l_order
 !  initialize the performance counters and variables
 
   700 CONTINUE
-write(6,*) ' CORDER ', data%CORDER
       work%nc2of = 0 ; work%nc2og = 0 ; work%nc2oh = 0
       work%nc2cf = 0 ; work%nc2cg = 0 ; work%nc2ch = 0 ; work%nhvpr = 0
       work%njvpr = 0 ; work%pnc = m

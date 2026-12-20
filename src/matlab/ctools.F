@@ -1,4 +1,4 @@
-C THIS VERSION: CUTEST 1.5 - 18/10/2016 AT 08:30 GMT.
+C THIS VERSION: CUTEST 2.7 - 2026-12-20 AT 09:40 GMT.
 
 C-*-*-  C U T E S T    C T O O L S   G A T E W A Y    S U B R O U T I N E  -*-*-
 
@@ -65,14 +65,15 @@ C  Local variables
       INTEGER * 4      pr, ir, jc, ierr, iptr, n, nn, np1, lc1, lc2,
      *                 i, j, pr2, pr3, m, nnz
       REAL * 8         WORKN( NMAX * 10 ), WORKM( MMAX * 10 )
-      INTEGER * 4      IVARTY( NMAX )
-      REAL * 8         IVARTY_real( NMAX )
+      INTEGER * 4      IVARTY( NMAX ), IVORD( NMAX ), ICORD( MMAX )
+      REAL * 8         IVARTY_real( NMAX ), IVORD_real( NMAX ),
+     *                 ICORD_real( MMAX )
       CHARACTER * 2    msg_status
       CHARACTER * 7    TOOL, TSETUP, TNAMES, TFN, TGR, TOFG, TSGR,
      *                 TCFG, TLFG, TDH, TGRDH, TSH, TSGRSH, TPROD,
      *                 TCFSG, TCIFG, TDIMEN, TDIMSH, TDIMSJ, TVARTY,
      *                 TCIFSG, TIFN, TIGR, TISGR, TIDH, TISH, TSHC,
-     *                 TCPROD, TREPRT
+     *                 TCPROD, TREPRT, TVORD, TCORD
       CHARACTER * 150  msg
       REAL * 8         ci, GCI( NMAX ), N_real, M_real, NNZ_real
       REAL * 8         CALLS( 7 ), TIME( 4 )
@@ -133,6 +134,8 @@ C  Set up tool names.
       TIDH   = NULLSTR( 'CUTEST_cidh' )
       TISH   = NULLSTR( 'CUTEST_cish' )
       TVARTY = NULLSTR( 'CUTEST_cvarty' )
+      TVORD  = NULLSTR( 'CUTEST_cvarorder' )
+      TCORD  = NULLSTR( 'CUTEST_cconorder' )
       TREPRT = NULLSTR( 'CUTEST_creport' )
 
 C  Call the requested tool.
@@ -1898,7 +1901,7 @@ C  Convert to real
          N_real = nvar
          DO 125 i = 1, nvar
            IVARTY_real( i ) = IVARTY( i )
-  125      CONTINUE
+  125    CONTINUE
 
 C  Make room for output
 
@@ -1908,6 +1911,74 @@ C  Make room for output
 C  Copy IVARTY
 
          CALL MXCOPYREAL8TOPTR( IVARTY_real, pr, nvar )
+
+      ELSE IF ( EQUAL( TOOL, TVORD ) ) THEN
+
+C  Check number of input and output arguments.
+
+         IF ( nrhs .NE. 1 ) THEN
+            msg = 'CUTEST_cvord does not require an input argument.'
+            CALL MEXERRMSGTXT( msg )
+         END IF
+         IF ( nlhs .NE. 1 ) THEN
+            msg = 'CUTEST_cvord returns one output argument.'
+            CALL MEXERRMSGTXT( msg )
+         END IF
+
+C  Call CVORD
+
+         CALL CUTEST_cvarorder( status, nvar, IVORD )
+         IF ( status .NE. 0 ) GO TO 910
+
+C  Convert to real
+
+         N_real = nvar
+         DO 125 i = 1, nvar
+           IVORD_real( i ) = IVORD( i )
+  125    CONTINUE
+
+C  Make room for output
+
+         PLHS( 1 ) = MXCREATEFULL( nvar, 1, 0 )
+         pr  = MXGETPR( PLHS( 1 ) )
+
+C  Copy IVORD
+
+         CALL MXCOPYREAL8TOPTR( IVORD_real, pr, nvar )
+
+      ELSE IF ( EQUAL( TOOL, TCORD ) ) THEN
+
+C  Check number of input and output arguments.
+
+         IF ( nrhs .NE. 1 ) THEN
+            msg = 'CUTEST_ccord does not require an input argument.'
+            CALL MEXERRMSGTXT( msg )
+         END IF
+         IF ( nlhs .NE. 1 ) THEN
+            msg = 'CUTEST_ccord returns one output argument.'
+            CALL MEXERRMSGTXT( msg )
+         END IF
+
+C  Call CCORD
+
+         CALL CUTEST_cconorder( status, ncon, ICORD )
+         IF ( status .NE. 0 ) GO TO 910
+
+C  Convert to real
+
+         M_real = ncon
+         DO 125 i = 1, ncon
+           ICORD_real( i ) = ICORD( i )
+  125    CONTINUE
+
+C  Make room for output
+
+         PLHS( 1 ) = MXCREATEFULL( ncon, 1, 0 )
+         pr  = MXGETPR( PLHS( 1 ) )
+
+C  Copy ICORD
+
+         CALL MXCOPYREAL8TOPTR( ICORD_real, pr, ncon )
 
       ELSE IF ( EQUAL( TOOL, TREPRT ) ) THEN
 

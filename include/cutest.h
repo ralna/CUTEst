@@ -1,4 +1,4 @@
-/* THIS VERSION: CUTEST 2.7 - 2026-12-17 AT 08:01 GMT */
+/* THIS VERSION: CUTEST 2.7 - 2026-12-20 AT 10:08 GMT */
 
 /*
  * ======================================================================
@@ -136,6 +136,8 @@ typedef struct VarTypes {
 #define CUTEST_cdimse         FUNDERSCORE(cutest_cdimse)
 #define CUTEST_cstats         FUNDERSCORE(cutest_cstats)
 #define CUTEST_cvartype       FUNDERSCORE(cutest_cvartype)
+#define CUTEST_cvarorder      FUNDERSCORE(cutest_cvarorder)
+#define CUTEST_cconorder      FUNDERSCORE(cutest_cconorder)
 #define CUTEST_cnames         FUNDERSCORE(cutest_cint_cnames)
 #define CUTEST_creport        FUNDERSCORE(cutest_creport)
 #define CUTEST_classification FUNDERSCORE(cutest_cint_classification)
@@ -260,6 +262,8 @@ void CUTEST_cstats( integer *status, integer *nonlinear_variables_objective,
                     integer *equality_constraints,
                     integer *linear_constraints );
 void CUTEST_cvartype( integer *status, const integer *n, integer *ivarty );
+void CUTEST_cvarorder( integer *status, const integer *n, integer *ivord );
+void CUTEST_cconorder( integer *status, const integer *m, integer *icord );
 void CUTEST_cnames( integer *status, const integer *n, const integer *m,
                     char *pname, char *vnames, char *gnames );
 void CUTEST_creport( integer *status, rp_ *calls, rp_ *time );
@@ -522,6 +526,8 @@ void FORTRAN_close( const integer *funit, integer *ierr );
 #define CUTEST_cdimse_s         FUNDERSCORE(cutest_cdimse_s)
 #define CUTEST_cstats_s         FUNDERSCORE(cutest_cstats_s)
 #define CUTEST_cvartype_s       FUNDERSCORE(cutest_cvartype_s)
+#define CUTEST_cvarorder_s      FUNDERSCORE(cutest_cvarorder_s)
+#define CUTEST_cconorder_s      FUNDERSCORE(cutest_cconorder_s)
 #define CUTEST_cnames_s         FUNDERSCORE(cutest_cint_cnames_s)
 #define CUTEST_creport_s        FUNDERSCORE(cutest_creport_s)
 
@@ -649,6 +655,8 @@ void CUTEST_cstats_s( integer *status,
                       integer *equality_constraints,
                       integer *linear_constraints );
 void CUTEST_cvartype_s( integer *status, const integer *n, integer *ivarty );
+void CUTEST_cvarorder_s( integer *status, const integer *n, integer *ivord );
+void CUTEST_cconorder_s( integer *status, const integer *m, integer *icord );
 void CUTEST_cnames_s( integer *status, const integer *n, const integer *m,
                        char *pname, char *vnames, char *gnames );
 void CUTEST_creport_s( integer *status, real *calls, real *time );
@@ -915,6 +923,8 @@ void FORTRAN_close_s( const integer *funit, integer *ierr );
 #define CUTEST_cdimse_q     FUNDERSCORE(cutest_cdimse_q)
 #define CUTEST_cstats_q     FUNDERSCORE(cutest_cstats_q)
 #define CUTEST_cvartype_q   FUNDERSCORE(cutest_cvartype_q)
+#define CUTEST_cvarorder_q  FUNDERSCORE(cutest_cvarorder_q)
+#define CUTEST_cconorder_q  FUNDERSCORE(cutest_cconorder_q)
 #define CUTEST_cnames_q     FUNDERSCORE(cutest_cint_cnames_q)
 #define CUTEST_creport_q    FUNDERSCORE(cutest_creport_q)
 
@@ -1042,6 +1052,8 @@ void CUTEST_cstats_q( integer *status,
                       integer *equality_constraints,
                       integer *linear_constraints );
 void CUTEST_cvartype_q( integer *status, const integer *n, integer *ivarty );
+void CUTEST_cvarorder_q( integer *status, const integer *n, integer *ivord );
+void CUTEST_cconorder_q( integer *status, const integer *m, integer *icord );
 void CUTEST_cnames_q( integer *status, const integer *n, const integer *m,
                       char *pname, char *vnames, char *gnames );
 void CUTEST_creport_q( integer *status, quadreal *calls, quadreal *time );

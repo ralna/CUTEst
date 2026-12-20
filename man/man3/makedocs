@@ -57,6 +57,8 @@
 #               cutest_csjprod \
 #               cutest_cterminate \
 #               cutest_cvartype \
+#               cutest_cvarorder \
+#               cutest_cconorder \
 #               cutest_classification \
 #               cutest_pname \
 #               cutest_probname \
@@ -203,6 +205,8 @@
 #foreach pack ( cutest_csh )
 #foreach pack ( cutest_cshc )
 #foreach pack ( cutest_cvartype )
+#foreach pack ( cutest_cvarorder )
+#foreach pack ( cutest_cconorder )
 #foreach pack ( cutest_probname )
 #foreach pack ( cutest_ubandh )
 #foreach pack ( cutest_udh )
@@ -276,7 +280,10 @@
 #foreach pack ( cutest_ureport cutest_ureport_threaded \
 #               cutest_creport cutest_creport_threaded )
 
-foreach pack ( cutest_csj_threaded )
+#foreach pack ( cutest_csj_threaded )
+
+foreach pack ( cutest_cconorder \
+               cutest_cvarorder )
 
 #foreach pack ( cutest_classification )
 

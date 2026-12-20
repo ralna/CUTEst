@@ -15,6 +15,8 @@ void write_x(ipc_ n, rpc_ *X, rpc_ *X_l, rpc_ *X_u);
 void write_y(ipc_ m, rpc_ *Y, rpc_ *C_l, rpc_ *C_u, 
              logical *equation, logical *linear);
 void write_x_type(ipc_ n, ipc_ *X_type);
+void write_x_order(ipc_ n, ipc_ *X_order);
+void write_c_order(ipc_ m, ipc_ *C_order);
 void write_f(rpc_ f);
 void write_g(ipc_ n, rpc_ *G);
 void write_g_sparsity_pattern(ipc_ g_ne, ipc_ *g_var);
@@ -64,7 +66,7 @@ int main(int argc, char **argv) {
     logical grad;
     logical *equation, *linear;
     bool goth, gotj, grlagf, jtrans, noobj;
-    ipc_ *X_type, *G_var, *J_var, *J_fun;
+    ipc_ *X_type, *X_order, *C_order, *G_var, *J_var, *J_fun;
     ipc_ *H_row, *H_col, *HE_row, *HE_row_ptr, *HE_val_ptr;
     ipc_ *OHP_ind, *CHP_ind, *CHP_ptr;
     ipc_ *INDEX_nz_vector, *INDEX_nz_result;
@@ -126,6 +128,8 @@ int main(int argc, char **argv) {
     G = malloc(n * sizeof(rpc_));
     Ji = malloc(n * sizeof(rpc_));
     X_type = malloc(n * sizeof(ipc_));
+    X_order = malloc(n * sizeof(ipc_));
+    C_order = malloc(m * sizeof(ipc_));
     INDEX_nz_vector = malloc(n * sizeof(ipc_));
     INDEX_nz_result = malloc(n * sizeof(ipc_));
 
@@ -148,7 +152,8 @@ int main(int argc, char **argv) {
     if (X == NULL || X_l == NULL || X_u == NULL || G == NULL ||
         C == NULL || C_l == NULL || C_u == NULL || Y == NULL ||
         vector == NULL || result == NULL || X_names == NULL ||
-        X_type == NULL || Ji == NULL || equation == NULL ||
+        X_type == NULL || X_order == NULL || C_order == NULL || 
+        Ji == NULL || equation == NULL ||
         linear == NULL || INDEX_nz_vector == NULL || 
         INDEX_nz_result == NULL || H2_val == NULL ||
         H2_val == NULL || J2_val == NULL) {
@@ -260,6 +265,24 @@ int main(int argc, char **argv) {
        return 2;
     }
     write_x_type( n, X_type );
+
+    // obtain variable order
+    printf("CALL CUTEST_cvarorder\n");
+    CUTEST_cvarorder_c_r( &status, &n, X_order );
+    if (status != 0) {
+       printf("error status = %d\n", status);
+       return 2;
+    }
+    write_x_order( n, X_order );
+
+    // obtain constraint order
+    printf("CALL CUTEST_cconorder\n");
+    CUTEST_cconorder_c_r( &status, &m, C_order );
+    if (status != 0) {
+       printf("error status = %d\n", status);
+       return 2;
+    }
+    write_c_order( m, C_order );
 
     // compute the objective and constraint function values
     printf("CALL CUTEST_cfn\n");
@@ -1227,6 +1250,8 @@ int main(int argc, char **argv) {
     free(classification);
     free(p_name);
     free(X_type);
+    free(X_order);
+    free(C_order);
     free(H_row);
     free(H_col);
     free(HE_row);
@@ -1301,6 +1326,20 @@ void write_x_type(ipc_ n, ipc_ *X_type) {
     printf(" *       i  X_type\n");
     for (ipc_ i = 0; i < n; i++) {
         printf(" * %7d %5d\n", i, X_type[i]);
+    }
+}
+
+void write_x_order(ipc_ n, ipc_ *X_order) {
+    printf(" *       i  X_order\n");
+    for (ipc_ i = 0; i < n; i++) {
+        printf(" * %7d %5d\n", i, X_order[i]);
+    }
+}
+
+void write_c_order(ipc_ m, ipc_ *C_order) {
+    printf(" *       i  X_order\n");
+    for (ipc_ i = 0; i < m; i++) {
+        printf(" * %7d %5d\n", i, C_order[i]);
     }
 }
 
