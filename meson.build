@@ -1,7 +1,7 @@
 project(
   'CUTEst',
   'fortran', 'c',
-  version: '2.7.2',
+  version: '2.7.3',
   meson_version: '>= 0.62.0',
   default_options: [
     'buildtype=release',
