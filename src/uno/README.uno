@@ -4,7 +4,7 @@
 		      *                       *
                       *************************
 
-            ( Last modified on 4 June 2026 at 07:50:00 CUTEst version 2.7.1 )
+            ( Last modified on 1 January 2027 at 14:30:00 CUTEst version 2.7.3 )
 
 WHAT IS Uno?
 ------------
@@ -31,16 +31,16 @@ See
 
   https://github.com/cvanaret/Uno
 
-Make sure you have Uno version at least 2.7.4.
+Make sure you have Uno version at least 3.0.0.
 
 USING Uno WITH CUTEst
 ---------------------------
 
 Install as per the instructions in
 
-  https://github.com/cvanaret/Uno/blob/main/INSTALL.md
+  https://unosolver.readthedocs.io/en/latest/installation/
 
-for the architecture and precsion you intend to use.
+for the architecture and precision you intend to use.
 
 USING THE Uno INTERFACE TOOL
 ----------------------------------
@@ -73,7 +73,7 @@ where
 
 Each keyword must be on a new line. keyword are described in
 
-  https://github.com/cvanaret/Uno/blob/main/docs/options.md
+  https://unosolver.readthedocs.io/en/latest/options/
 
 Any line starting with a # is a comment, and any data after a #
 on a particular line is ignored (and can be used to comment that
@@ -86,4 +86,4 @@ REFERENCE
 
 Charlie Vanaret and Sven Leyffer,
 Implementing a unified solver for nonlinearly constrained optimization,
-to appear Mathematical Programming Computation (2026)
+Mathematical Programming Computation (2026): 1-44.
